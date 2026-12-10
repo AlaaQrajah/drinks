@@ -1,0 +1,139 @@
+.drink-details {
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 2rem;
+  background: linear-gradient(
+    135deg,
+    rgba(35, 3, 18, 0.95) 60%,
+    rgba(45, 11, 45, 0.95) 100%
+  );
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: start;
+}
+
+.drink-details__card {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.drink-details__image-col {
+  flex: 1 1 300px;
+  display: flex;
+  justify-content: center;
+}
+
+.drink-details__image {
+  width: 100%;
+  max-width: 340px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  object-fit: cover;
+}
+
+.drink-details__info-col {
+  flex: 2 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.drink-details__title {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.25rem;
+}
+
+.drink-details__meta {
+  display: flex;
+  gap: 1.5rem;
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.drink-details__meta span {
+  position: relative;
+}
+
+.drink-details__meta span:not(:last-child)::after {
+  content: '•';
+  position: absolute;
+  inset-inline-end: -0.9rem;
+  color: var(--color-accent);
+}
+
+.drink-details__subtitle {
+  font-size: var(--text-xl);
+  color: var(--color-accent-light);
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-weight: var(--font-bold);
+}
+
+.drink-details__ingredients {
+  list-style: none;
+  margin-bottom: 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+}
+
+.drink-details__ingredients li {
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  line-height: var(--leading-relaxed);
+  position: relative;
+  padding-inline-start: 1.25rem;
+}
+
+.drink-details__ingredients li:last-child {
+  margin-bottom: 0;
+}
+
+.drink-details__ingredients li::before {
+  content: '•';
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+.drink-details__instructions {
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+}
+
+.drink-details__similar {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--bg-overlay);
+}
+
+@media (max-width: 768px) {
+  .drink-details {
+    padding: 1.25rem;
+  }
+
+  .drink-details__card {
+    flex-direction: column;
+  }
+
+  .drink-details__title {
+    font-size: var(--text-2xl);
+  }
+}

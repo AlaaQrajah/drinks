@@ -1,37 +1,59 @@
 .privacy-page {
-  padding: var(--spacing-xl) 0; /* Add vertical padding */
-  color: var(--text-primary); /* Default text color */
-  text-align: center; /* Center align content */
+  padding: var(--spacing-xl) 0;
+  color: var(--text-primary);
+}
+
+.privacy-page__container {
+  max-width: 860px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
 }
 
 .privacy-page__title {
-  font-size: var(--text-3xl); /* Large title font size */
-  font-weight: var(--font-bold); /* Bold font weight */
-  color: var(--color-accent); /* Accent color for title */
-  margin-bottom: var(--spacing-lg); /* Space below the title */
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  color: var(--color-accent-light);
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
 }
 
 .privacy-page__content {
-  /* Add styling for the main content area */
-  padding: var(--spacing-md);
-  background: var(--bg-overlay-dark);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--bg-overlay);
-  max-width: 800px; /* Limit width for readability */
-  margin: 0 auto; /* Center the block */
-  text-align: left; /* Align text to the left within the content block */
-  line-height: var(--leading-relaxed); /* Relaxed line height for readability */
-  font-size: var(--text-base);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  text-align: start;
 }
 
-/* Responsive adjustments */
+.privacy-page__section {
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.privacy-page__section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: var(--text-xl);
+  color: var(--color-gradient-start);
+  margin-bottom: var(--spacing-sm);
+}
+
+.privacy-page__section p {
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
 @media (max-width: 768px) {
-  .privacy-page__title {
-    font-size: var(--text-2xl); /* Smaller title on smaller screens */
+  .privacy-page__container {
+    padding: var(--spacing-md);
   }
 
-  .privacy-page__content {
-    padding: var(--spacing-sm); /* Less padding on smaller screens */
-    font-size: var(--text-sm);
+  .privacy-page__title {
+    font-size: var(--text-2xl);
   }
 }

@@ -1,26 +1,19 @@
-/* الكارد الأساسي */
 .card {
   position: relative;
-  background: var(--bg-overlay);
+  background: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   overflow: hidden;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  align-items: center;
   width: 100%;
-  height: 320px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  box-sizing: border-box;
+  height: 310px;
 }
 
-/* الصورة تظهر دائمًا بدون أي لون أو overlay */
 .card__image-bg {
   position: absolute;
   inset: 0;
@@ -28,27 +21,88 @@
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  transition: filter 0.3s;
+  transition: transform var(--transition-normal);
 }
 
-/* عند الاقتراب من الكارد: ضبابية خفيفة فقط */
-.card:hover .card__image-bg,
-.card:focus .card__image-bg,
-.card:active .card__image-bg {
-  filter: blur(2.5px) brightness(0.95);
+.card__image-bg.is-ingredient {
+  object-fit: contain;
+  padding: 2rem 2rem 4rem;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 159, 67, 0.14) 0%,
+    rgba(39, 10, 27, 0.92) 72%
+  );
 }
 
-/* عند الاقتراب من الكارد: يظهر ظل خفيف فقط */
 .card:hover,
-.card:focus,
-.card:active {
-  box-shadow:
-    0 8px 32px 0 rgba(60, 179, 113, 0.18),
-    var(--shadow-lg);
+.card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(255, 159, 67, 0.65);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
   outline: none;
 }
 
-/* محتوى الكارد فوق الصورة */
+.card:hover .card__image-bg,
+.card:focus-visible .card__image-bg {
+  transform: scale(1.05);
+}
+
+.card__top-bar {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline: 0.75rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.card__badge {
+  pointer-events: auto;
+  background: rgba(26, 4, 16, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--color-gradient-start);
+  font-size: 0.7rem;
+  font-weight: var(--font-semibold);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  max-width: 75%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__fav-btn {
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(26, 4, 16, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.card__fav-btn:hover {
+  transform: scale(1.1);
+  background: rgba(255, 71, 87, 0.25);
+}
+
+.card__fav-btn.is-active {
+  background: rgba(255, 71, 87, 0.9);
+  border-color: var(--color-accent-light);
+  color: #ffffff;
+}
+
 .card__overlay {
   position: relative;
   z-index: 2;
@@ -57,28 +111,16 @@
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
+  text-align: start;
   padding: var(--spacing-md);
   width: 100%;
   height: 100%;
-  background: none;
-  transition: opacity 0.3s ease-in-out;
-}
-
-.card__image-wrapper {
-  width: 100%;
-  background: var(--bg-primary);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: var(--spacing-md);
-}
-
-.card__image {
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
-  border-radius: var(--radius-md);
-  background: #fff2;
+  background: linear-gradient(
+    to top,
+    rgba(16, 2, 10, 0.95) 0%,
+    rgba(16, 2, 10, 0.55) 45%,
+    rgba(16, 2, 10, 0.05) 100%
+  );
 }
 
 .card__title {
@@ -86,74 +128,60 @@
   color: var(--text-primary);
   margin-bottom: var(--spacing-xs);
   font-weight: var(--font-bold);
-  transition: color 0.3s;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  transition: color var(--transition-fast);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 
-/* عند الاقتراب من الكارد: يصبح العنوان أخضر */
 .card:hover .card__title,
-.card:focus .card__title,
-.card:active .card__title {
-  color: #3cb371;
+.card:focus-visible .card__title {
+  color: var(--color-gradient-start);
 }
 
 .card__meta {
   font-size: var(--text-sm);
   color: var(--text-secondary);
   margin-bottom: 2px;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .card__desc {
   font-size: var(--text-xs);
   color: var(--text-muted);
   margin-top: var(--spacing-xs);
-  max-width: 90%;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
-.card__loading {
+.card__shimmer {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 3;
+  z-index: 1;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.04) 20%,
+    rgba(255, 255, 255, 0.12) 45%,
+    rgba(255, 255, 255, 0.04) 70%
+  );
+  background-size: 200% 100%;
+  animation: cardShimmer 1.4s infinite linear;
+}
+
+@keyframes cardShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 @media (max-width: 600px) {
   .card {
-    height: 220px;
-    padding: var(--spacing-sm);
+    height: 240px;
   }
-  .card__image-bg {
-    width: 100%;
-    height: 100%;
-  }
+
   .card__title {
     font-size: var(--text-base);
   }
-  .card__desc {
-    font-size: var(--text-xs);
-  }
-}
-
-.button {
-  padding: 10px 20px;
-  border: 1px solid rgb(83, 4, 4);
-  background-color: brown;
-  color: white;
-  width: 100%;
-  cursor: pointer;
-}
-.cart {
-  display: none;
-  transition: 0.3s;
-}
-.card:hover .cart {
-  display: block;
 }

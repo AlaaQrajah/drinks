@@ -1,116 +1,105 @@
 .form-select-wrapper {
   position: relative;
   width: 100%;
-  margin-bottom: var(--spacing-md, 1rem);
+  margin-bottom: var(--spacing-md);
+  text-align: start;
 }
 
 .select-container {
   position: relative;
   display: flex;
   align-items: center;
-}
-
-.form-select {
+  gap: 0.65rem;
   width: 100%;
-  padding: var(--spacing-sm, 0.5rem) var(--spacing-md, 1rem);
-  padding-right: 2.5rem;
-  font-size: var(--text-sm, 0.875rem);
-  color: var(--text-primary, #ffffff);
-  background: var(--bg-overlay, rgba(255, 255, 255, 0.05));
-  border: 2px solid var(--bg-overlay, rgba(255, 255, 255, 0.05));
-  border-radius: var(--radius-full, 0.5rem);
-  transition: all 0.2s ease;
-  outline: none;
-  appearance: none;
-  cursor: pointer;
-  backdrop-filter: blur(5px);
+  padding-inline-start: var(--spacing-md);
+  padding-inline-end: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
-.form-select.with-icon {
-  padding-left: 2.8rem;
+.select-container.is-multiple {
+  align-items: flex-start;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
-.form-select:focus {
-  border-color: var(--color-accent, #ec6d1c);
-  background: var(--bg-overlay, rgba(255, 255, 255, 0.05));
-  box-shadow: 0 0 0 3px rgba(236, 109, 28, 0.2);
-  transform: translateY(-1px);
+.select-container:hover:not(:focus-within) {
+  border-color: rgba(255, 107, 107, 0.55);
 }
 
-.form-select:hover:not(:focus):not(:disabled) {
-  border-color: var(--color-accent-light, rgba(236, 109, 28, 0.5));
+.select-container:focus-within {
+  border-color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.22);
+}
+
+.select-icon-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+.select-container.is-multiple .select-icon-slot {
+  margin-top: 0.35rem;
+}
+
+.select-container:focus-within .select-icon-slot {
+  color: var(--color-accent-light);
 }
 
 .select-icon {
-  position: absolute;
-  left: var(--spacing-md, 1rem);
-  color: var(--text-muted, #94a3b8);
-  width: 1.2rem;
-  height: 1.2rem;
-  pointer-events: none;
-  transition: all 0.2s ease;
+  width: 1rem;
+  height: 1rem;
 }
 
-.select-arrow {
-  position: absolute;
-  right: var(--spacing-md, 1rem);
-  color: var(--text-muted, #94a3b8);
-  width: 1.2rem;
-  height: 1.2rem;
-  pointer-events: none;
-  transition: all 0.2s ease;
+.form-select {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.25rem 0.65rem 0;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  color-scheme: dark;
+  cursor: pointer;
 }
 
-.form-select:focus + .select-icon,
-.form-select:focus ~ .select-arrow {
-  color: var(--color-accent, #ec6d1c);
+.form-select.is-multiple {
+  padding: 0.25rem;
+  min-height: 120px;
 }
 
-/* Error states */
-.form-select-wrapper.has-error .form-select {
-  border-color: var(--color-error, #ff4757);
-  background-color: rgba(255, 71, 87, 0.05);
+.form-select option {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 0.4rem 0.5rem;
 }
 
-.form-select-wrapper.has-error .select-icon,
-.form-select-wrapper.has-error .select-arrow {
-  color: var(--color-error, #ff4757);
+.form-select-wrapper.has-error .select-container {
+  border-color: var(--color-error);
+  background-color: rgba(255, 71, 87, 0.08);
+}
+
+.form-select-wrapper.has-error .select-icon-slot {
+  color: var(--color-error);
 }
 
 .select-error-message {
-  color: var(--color-error, #ff4757);
-  font-size: 0.75rem;
-  margin-top: 0.25rem;
-  font-weight: 500;
+  color: var(--color-error);
+  font-size: var(--text-xs);
+  margin-top: 0.35rem;
+  font-weight: var(--font-medium);
+  text-align: start;
 }
 
-/* Disabled state */
 .form-select:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  background: var(--bg-overlay-dark, rgba(0, 0, 0, 0.1));
-}
-
-/* Option styling */
-.form-select option {
-  background-color: var(--bg-secondary, #2d1646);
-  color: var(--text-primary, #ffffff);
-  padding: 8px;
-}
-
-/* Focus animation */
-@keyframes focusPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(236, 109, 28, 0.4);
-  }
-  70% {
-    box-shadow: 0 0 0 5px rgba(236, 109, 28, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(236, 109, 28, 0);
-  }
-}
-
-.form-select:focus {
-  animation: focusPulse 1.5s infinite;
 }

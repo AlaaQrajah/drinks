@@ -1,19 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
 
-/* Typography Scale */
 :root {
-  --font-family-primary: 'Inter', sans-serif;
-  --font-family-secondary: 'Space Grotesk', sans-serif;
+  --font-family-primary: 'Inter', 'Cairo', sans-serif;
+  --font-family-secondary: 'Space Grotesk', 'Cairo', sans-serif;
 
   /* Font Sizes */
-  --text-xs: 0.75rem; /* 12px */
-  --text-sm: 0.875rem; /* 14px */
-  --text-base: 1rem; /* 16px */
-  --text-lg: 1.125rem; /* 18px */
-  --text-xl: 1.25rem; /* 20px */
-  --text-2xl: 1.5rem; /* 24px */
-  --text-3xl: 1.875rem; /* 30px */
-  --text-4xl: 2.25rem; /* 36px */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
 
   /* Line Heights */
   --leading-none: 1;
@@ -24,18 +23,18 @@
   --leading-loose: 2;
 
   /* Font Weights */
-  --font-thin: 100;
-  --font-extralight: 200;
-  --font-light: 300;
   --font-normal: 400;
   --font-medium: 500;
   --font-semibold: 600;
   --font-bold: 700;
   --font-extrabold: 800;
-  --font-black: 900;
 }
 
-/* Base Typography Styles */
+html[dir='rtl'] {
+  --font-family-primary: 'Cairo', sans-serif;
+  --font-family-secondary: 'Cairo', sans-serif;
+}
+
 body {
   font-family: var(--font-family-primary);
   font-size: var(--text-base);
@@ -60,23 +59,18 @@ h6 {
 h1 {
   font-size: var(--text-4xl);
 }
-
 h2 {
   font-size: var(--text-3xl);
 }
-
 h3 {
   font-size: var(--text-2xl);
 }
-
 h4 {
   font-size: var(--text-xl);
 }
-
 h5 {
   font-size: var(--text-lg);
 }
-
 h6 {
   font-size: var(--text-base);
 }
@@ -84,57 +78,4 @@ h6 {
 p {
   margin-bottom: 1em;
   line-height: var(--leading-relaxed);
-}
-
-.text-xs {
-  font-size: var(--text-xs);
-}
-.text-sm {
-  font-size: var(--text-sm);
-}
-.text-base {
-  font-size: var(--text-base);
-}
-.text-lg {
-  font-size: var(--text-lg);
-}
-.text-xl {
-  font-size: var(--text-xl);
-}
-.text-2xl {
-  font-size: var(--text-2xl);
-}
-.text-3xl {
-  font-size: var(--text-3xl);
-}
-.text-4xl {
-  font-size: var(--text-4xl);
-}
-
-.font-thin {
-  font-weight: var(--font-thin);
-}
-.font-extralight {
-  font-weight: var(--font-extralight);
-}
-.font-light {
-  font-weight: var(--font-light);
-}
-.font-normal {
-  font-weight: var(--font-normal);
-}
-.font-medium {
-  font-weight: var(--font-medium);
-}
-.font-semibold {
-  font-weight: var(--font-semibold);
-}
-.font-bold {
-  font-weight: var(--font-bold);
-}
-.font-extrabold {
-  font-weight: var(--font-extrabold);
-}
-.font-black {
-  font-weight: var(--font-black);
 }

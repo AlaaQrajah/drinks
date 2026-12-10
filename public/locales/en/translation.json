@@ -1,67 +1,86 @@
 {
   "navbar": {
     "logo": "TheCocktailDB",
-    "search": "Search...",
+    "search": "Search drinks...",
     "home": "Home",
-
     "login": "Login",
-    "logout": "Logout"
+    "logout": "Logout",
+    "toggleMenu": "Toggle navigation menu"
   },
   "errorpage": {
-    "title": "Opps!",
+    "title": "Oops!",
     "subtitle": "We Can't Seem to Find The Page You're Looking For.",
     "description": "It looks like you're trying to access a page that doesn't exist. It might have been moved or deleted.",
-    "link": "Go Back to Home."
+    "link": "Go Back to Home"
   },
-
+  "errors": {
+    "somethingWentWrong": "Something went wrong",
+    "tryAgainLater": "Please try again later.",
+    "refresh": "Refresh page",
+    "details": "Error details"
+  },
   "footer": {
     "title": "TheCocktailDB",
     "subtitle": "Discover and explore the world's finest cocktail recipes. Mix, share, and enjoy responsibly.",
     "links": {
+      "title": "Quick Links",
       "home": "Home",
       "about": "About",
       "recipes": "Recipes",
       "contact": "Contact"
     },
     "categories": {
+      "title": "Categories",
       "popular": "Popular Drinks",
       "latest": "Latest Recipes",
       "non-alcoholic": "Non-Alcoholic",
       "random": "Random Drink"
     },
     "social": {
+      "title": "Follow Us",
       "facebook": "Facebook",
       "twitter": "Twitter",
       "instagram": "Instagram"
     },
-    "copyright": "Copyright © {year} TheCocktailDB. All rights reserved.  Alaa Qrajah",
+    "copyright": "Copyright © {{year}} TheCocktailDB. All rights reserved. Alaa Qrajah",
     "legal": {
       "privacy": "Privacy Policy",
       "terms": "Terms of Service"
     }
   },
   "home": {
+    "eyebrow": "Curated Cocktail Bar",
     "title": "Welcome to TheCocktailDB",
-    "description": "Discover and explore a world of delicious cocktail recipes",
-    "apply": "Go to the application form page",
+    "description": "Discover and explore a world of delicious cocktail recipes.",
+    "exploreRecipes": "Explore Recipes",
+    "featuredPick": "Chef's Pick",
+    "apply": "Recommend a Drink",
     "features": {
       "discover": {
         "title": "Discover Recipes",
-        "description": "Browse through thousands of carefully curated cocktail recipes from around the world"
+        "description": "Browse through curated cocktail recipes from around the world."
       },
       "explore": {
         "title": "Explore Categories",
-        "description": "Find your perfect drink by exploring our extensive collection of cocktail categories"
+        "description": "Find your perfect drink by exploring our extensive collection of cocktail categories."
       },
       "share": {
         "title": "Share & Connect",
-        "description": "Share your favorite recipes and connect with other cocktail enthusiasts"
+        "description": "Save your favorites and connect with other cocktail enthusiasts."
       }
     },
     "popularIngredients": "Popular Ingredients",
     "latestDrinks": "Latest Drinks",
     "popularDrinks": "Popular Drinks",
     "randomIngredients": "Random Ingredients"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "subtitle": "Your saved cocktail recipes in one place.",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "clearAll": "Clear All",
+    "empty": "You have no saved favorites yet."
   },
   "filter": {
     "category": "Category",
@@ -74,33 +93,44 @@
     "empty": "No items found."
   },
   "loading": "Loading...",
+  "Category": "Category",
+  "Alcoholic": "Alcoholic",
+  "Glass": "Glass",
+  "Drinks": "Drinks",
   "Similar Drinks": "Similar Drinks",
   "Ingredients": "Ingredients",
   "Instructions": "Instructions",
   "register": {
     "title": "Register",
-    "message": "Signup now and get full access to our app.",
-    "firstname": "Firstname",
-    "lastname": "Lastname",
+    "message": "Sign up now and get full access to our app.",
+    "firstname": "First name",
+    "lastname": "Last name",
     "email": "Email",
     "password": "Password",
     "confirmPassword": "Confirm password",
     "submit": "Submit",
     "signinText": "Already have an account?",
-    "signinLink": "Signin",
+    "signinLink": "Sign in",
     "success": "Registration successful!",
     "errors": {
-      "firstname": "Firstname is required.",
-      "lastname": "Lastname is required.",
+      "firstname": "First name is required.",
+      "lastname": "Last name is required.",
       "email": "Email is required.",
       "emailInvalid": "Please enter a valid email address.",
       "password": "Password is required.",
       "passwordShort": "Password must be at least 6 characters.",
       "confirmPassword": "Please confirm your password.",
-      "passwordMatch": "Passwords do not match."
+      "passwordMatch": "Passwords do not match.",
+      "submitFailed": "Registration failed. Please try again."
     }
   },
   "form": {
+    "stepLabels": {
+      "personal": "Personal",
+      "preferences": "Preferences",
+      "review": "Review",
+      "result": "Result"
+    },
     "personalInfo": "Personal Information",
     "name": "First Name",
     "surname": "Last Name",
@@ -110,21 +140,26 @@
     "back": "Back",
     "drinkPreferences": "Drink Preferences",
     "category": "Category",
-    "alcoholic": "Alcoholic/Non-Alcoholic",
+    "alcoholic": "Alcoholic / Non-Alcoholic",
     "glass": "Glass Type",
     "ingredients": "Ingredients",
+    "searchIngredients": "Search & pick ingredients...",
+    "removeIngredient": "Remove ingredient",
     "review": "Review Data",
     "confirm": "Confirm",
-    "result": "Search Result",
+    "result": "Recommended Drink",
+    "viewDetails": "View Full Details",
+    "startOver": "Start Over",
     "noResult": "No matching results found.",
     "errors": {
       "name": "First name is required.",
       "surname": "Last name is required.",
       "phone": "Phone number is required.",
+      "phoneInvalid": "Please enter a valid phone number.",
       "email": "Email is required.",
       "emailInvalid": "Please enter a valid email address.",
       "category": "Please select a category.",
-      "alcoholic": "Please select drink type.",
+      "alcoholic": "Please select a drink type.",
       "glass": "Please select a glass type.",
       "ingredients": "Please select at least one ingredient."
     }
@@ -133,9 +168,67 @@
     "title": "Login",
     "emailOrUsername": "Email or Username",
     "submit": "Log In",
+    "noAccount": "Don't have an account?",
     "errors": {
       "emailOrUsernameRequired": "Email or username is required.",
       "passwordRequired": "Password is required."
     }
+  },
+  "aboutPage": {
+    "description": "Welcome to TheCocktailDB! We are passionate about bringing you the finest cocktail recipes from around the world so you can discover, mix, and enjoy drinks responsibly."
+  },
+  "recipesPage": {
+    "description": "Filter cocktails by category, glass type, ingredient, or alcohol content to find your next favorite drink."
+  },
+  "contactPage": {
+    "description": "Have a question, suggestion, or feedback? Send us a message using the form below.",
+    "messagePlaceholder": "Your Message",
+    "send": "Send Message",
+    "success": "Thank you! Your message has been received.",
+    "emailInfo": "Email",
+    "errors": {
+      "messageRequired": "Please enter your message."
+    }
+  },
+  "privacyPage": {
+    "collection": {
+      "title": "Information We Collect"
+    },
+    "security": {
+      "title": "Data Protection & Transparency"
+    },
+    "rights": {
+      "title": "Your Privacy Rights"
+    },
+    "placeholder1": "Your privacy matters to us. We only store minimal session preferences locally in your browser to personalize your experience.",
+    "placeholder2": "We do not sell, rent, or share your personal information with third parties.",
+    "placeholder3": "You can clear your local session and preferences at any time by logging out or clearing browser storage."
+  },
+  "termsPage": {
+    "introduction": {
+      "title": "Introduction",
+      "content": "Welcome to TheCocktailDB. By accessing our website or using our services, you agree to comply with and be bound by the following terms and conditions."
+    },
+    "usage": {
+      "title": "Acceptable Use",
+      "content": "You agree to use our content only for personal, non-commercial purposes. Please review the guidelines below:",
+      "item1": "You may not use our service for any unlawful purpose.",
+      "item2": "You may not attempt to gain unauthorized access to any part of our service.",
+      "item3": "You may not disrupt or interfere with the availability of the application."
+    },
+    "account": {
+      "title": "User Accounts",
+      "content": "When signing in, you are responsible for keeping your session details accurate and secure on your device."
+    },
+    "content": {
+      "title": "Responsible Content",
+      "content": "Our website contains information about alcoholic and non-alcoholic beverages. We promote responsible consumption at all times."
+    },
+    "changes": {
+      "title": "Changes to Terms",
+      "content": "We may update these terms periodically to reflect improvements to the platform."
+    },
+    "lastUpdated": "Last Updated",
+    "date": "December 2026"
   }
 }

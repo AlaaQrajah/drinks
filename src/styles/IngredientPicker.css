@@ -1,0 +1,105 @@
+.ingredient-picker {
+  position: relative;
+  width: 100%;
+  margin-bottom: var(--spacing-md);
+  text-align: start;
+}
+
+.ingredient-picker__control {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0 var(--spacing-md);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ingredient-picker__control:focus-within {
+  border-color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.22);
+}
+
+.ingredient-picker.has-error .ingredient-picker__control {
+  border-color: var(--color-error);
+  background-color: rgba(255, 71, 87, 0.08);
+}
+
+.ingredient-picker__icon,
+.ingredient-picker__search-icon {
+  display: inline-flex;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.ingredient-picker__control:focus-within .ingredient-picker__icon {
+  color: var(--color-accent-light);
+}
+
+.ingredient-picker__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.ingredient-picker__input::placeholder {
+  color: var(--text-muted);
+}
+
+.ingredient-picker__dropdown {
+  position: absolute;
+  top: calc(100% - 0.5rem);
+  inset-inline: 0;
+  z-index: var(--z-dropdown);
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.ingredient-picker__option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.ingredient-picker__option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ingredient-picker__option.is-selected {
+  background: rgba(255, 71, 87, 0.18);
+  color: var(--color-gradient-start);
+  font-weight: var(--font-semibold);
+}
+
+.ingredient-picker__check {
+  font-size: 0.8rem;
+  color: var(--color-accent-light);
+}
+
+.ingredient-picker__empty {
+  padding: 0.75rem;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}

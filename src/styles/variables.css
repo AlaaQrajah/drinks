@@ -1,32 +1,38 @@
 :root {
-  /* Colors */
-  --color-primary: #230312;
-  --color-primary-light: rgba(29, 0, 13, 0.95);
+  /* Unified Cocktail Lounge Palette */
+  --color-primary: #1a0410;
+  --color-surface: #280a1b;
+  --color-primary-light: rgba(26, 4, 16, 0.94);
   --color-accent: #ff4757;
   --color-accent-light: #ff6b6b;
+  --color-amber: #ff9f43;
+  --color-error: #ff4757;
+  --color-success: #3cb371;
   --color-gradient-start: #fdd819;
-  --color-gradient-end: #e80505;
+  --color-gradient-end: #ff4757;
 
   /* Text Colors */
   --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --text-muted: rgba(255, 255, 255, 0.6);
+  --text-secondary: rgba(255, 255, 255, 0.8);
+  --text-muted: rgba(255, 255, 255, 0.62);
 
   /* Backgrounds */
-  --bg-primary: #230312;
-  --bg-overlay: rgba(255, 255, 255, 0.1);
-  --bg-overlay-dark: rgba(29, 0, 13, 0.95);
+  --bg-primary: #1a0410;
+  --bg-secondary: #280a1b;
+  --bg-overlay: rgba(255, 255, 255, 0.08);
+  --bg-overlay-dark: rgba(26, 4, 16, 0.95);
 
   /* Gradients */
   --gradient-primary: linear-gradient(
     90deg,
-    var(--color-gradient-start) 10%,
+    var(--color-gradient-start) 0%,
+    var(--color-amber) 50%,
     var(--color-gradient-end) 100%
   );
   --gradient-accent: linear-gradient(
     45deg,
     var(--color-accent) 0%,
-    var(--color-accent-light) 100%
+    var(--color-amber) 100%
   );
 
   /* Spacing */
@@ -38,9 +44,9 @@
   --spacing-xxl: 3rem;
 
   /* Border Radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
   --radius-full: 9999px;
 
   /* Transitions */
@@ -49,9 +55,9 @@
   --transition-slow: 0.5s ease;
 
   /* Shadows */
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.42);
 
   /* Container */
   --container-max-width: 1200px;
@@ -59,6 +65,7 @@
 
   /* Z-index */
   --z-header: 1000;
+  --z-dropdown: 1200;
   --z-modal: 2000;
   --z-tooltip: 3000;
 }
