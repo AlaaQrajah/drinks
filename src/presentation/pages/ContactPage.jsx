@@ -42,7 +42,9 @@ const ContactPage = () => {
   return (
     <div className="contact-page">
       <h1 className="contact-page__title">{t('footer.links.contact')}</h1>
-      <p className="contact-page__description">{t('contactPage.description')}</p>
+      <p className="contact-page__description">
+        {t('contactPage.description')}
+      </p>
 
       <form className="contact-form" onSubmit={handleSubmit} noValidate>
         {sent && (
@@ -104,9 +106,7 @@ const ContactPage = () => {
       </form>
 
       <div className="contact-info">
-        <p>
-          {t('contactPage.emailInfo')}: info@thecocktaildb.com
-        </p>
+        <p>{t('contactPage.emailInfo')}: info@thecocktaildb.com</p>
       </div>
     </div>
   );

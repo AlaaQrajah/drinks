@@ -55,7 +55,10 @@ const IngredientPicker = ({
           id={id}
           type="text"
           className="ingredient-picker__input"
-          placeholder={t('form.searchIngredients', 'Search & pick ingredients...')}
+          placeholder={t(
+            'form.searchIngredients',
+            'Search & pick ingredients...'
+          )}
           value={query}
           onFocus={() => setIsOpen(true)}
           onChange={(e) => {
@@ -68,11 +71,18 @@ const IngredientPicker = ({
           aria-expanded={isOpen}
           aria-invalid={Boolean(error)}
         />
-        <FaSearch className="ingredient-picker__search-icon" aria-hidden="true" />
+        <FaSearch
+          className="ingredient-picker__search-icon"
+          aria-hidden="true"
+        />
       </div>
 
       {isOpen && (
-        <div className="ingredient-picker__dropdown" role="listbox" aria-multiselectable="true">
+        <div
+          className="ingredient-picker__dropdown"
+          role="listbox"
+          aria-multiselectable="true"
+        >
           {filteredOptions.length > 0 ? (
             filteredOptions.map((opt) => {
               const active = selected.includes(opt.value);
@@ -88,12 +98,19 @@ const IngredientPicker = ({
                   onClick={() => onToggle(opt.value)}
                 >
                   <span>{opt.label}</span>
-                  {active && <FaCheck className="ingredient-picker__check" aria-hidden="true" />}
+                  {active && (
+                    <FaCheck
+                      className="ingredient-picker__check"
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
               );
             })
           ) : (
-            <div className="ingredient-picker__empty">{t('cardlist.empty')}</div>
+            <div className="ingredient-picker__empty">
+              {t('cardlist.empty')}
+            </div>
           )}
         </div>
       )}

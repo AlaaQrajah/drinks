@@ -14,7 +14,8 @@ const extractIngredients = (dto) => {
     if (typeof name === 'string' && name.trim()) {
       ingredients.push({
         name: name.trim(),
-        measure: typeof measure === 'string' && measure.trim() ? measure.trim() : null,
+        measure:
+          typeof measure === 'string' && measure.trim() ? measure.trim() : null,
       });
     }
   }

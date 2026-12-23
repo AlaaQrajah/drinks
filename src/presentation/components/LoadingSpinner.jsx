@@ -18,7 +18,9 @@ const LoadingSpinner = ({
       <div
         className="loading-spinner__circle"
         style={
-          color ? { borderTopColor: color, borderBottomColor: color } : undefined
+          color
+            ? { borderTopColor: color, borderBottomColor: color }
+            : undefined
         }
       />
       {text && <p className="loading-spinner__text">{text}</p>}

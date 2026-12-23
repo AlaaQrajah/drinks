@@ -289,7 +289,11 @@
 .shape2:first-child,
 .shape3:first-child,
 .shape4:first-child {
-  background: linear-gradient(135deg, var(--color-gradient-start), var(--color-amber));
+  background: linear-gradient(
+    135deg,
+    var(--color-gradient-start),
+    var(--color-amber)
+  );
   inset-inline-start: -45px;
   top: -45px;
 }

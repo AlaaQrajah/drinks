@@ -1,7 +1,11 @@
 import apiClient from '../http/apiClient';
 import { DRINK_CATEGORY_TYPES } from '../../domain/entities/drink';
 import { getRandomItems } from '../../domain/utils/array';
-import { mapDrinkDto, mapIngredientDto, mapOptionDto } from '../mappers/drinkMapper';
+import {
+  mapDrinkDto,
+  mapIngredientDto,
+  mapOptionDto,
+} from '../mappers/drinkMapper';
 
 const FILTER_PARAM_BY_TYPE = {
   category: 'c',
@@ -10,7 +14,8 @@ const FILTER_PARAM_BY_TYPE = {
   alcohol: 'a',
 };
 
-const safeDrinks = (res) => (Array.isArray(res?.data?.drinks) ? res.data.drinks : []);
+const safeDrinks = (res) =>
+  Array.isArray(res?.data?.drinks) ? res.data.drinks : [];
 
 export const cocktailDbRepository = {
   async getPopular(limit = 10) {
@@ -80,13 +85,17 @@ export const cocktailDbRepository = {
   async searchByName(query) {
     const trimmed = query?.trim();
     if (!trimmed) return [];
-    const res = await apiClient.get(`search.php?s=${encodeURIComponent(trimmed)}`);
+    const res = await apiClient.get(
+      `search.php?s=${encodeURIComponent(trimmed)}`
+    );
     return safeDrinks(res).map(mapDrinkDto);
   },
 
   async getSimilarDrinks(category, excludeId, limit = 6) {
     if (!category) return [];
-    const res = await apiClient.get(`filter.php?c=${encodeURIComponent(category)}`);
+    const res = await apiClient.get(
+      `filter.php?c=${encodeURIComponent(category)}`
+    );
     return safeDrinks(res)
       .map(mapDrinkDto)
       .filter((drink) => drink.id !== String(excludeId))
@@ -110,9 +119,13 @@ export const cocktailDbRepository = {
 
     return {
       categories: safeDrinks(catRes).map((d) => mapOptionDto(d, 'strCategory')),
-      alcoholics: safeDrinks(alcRes).map((d) => mapOptionDto(d, 'strAlcoholic')),
+      alcoholics: safeDrinks(alcRes).map((d) =>
+        mapOptionDto(d, 'strAlcoholic')
+      ),
       glasses: safeDrinks(glassRes).map((d) => mapOptionDto(d, 'strGlass')),
-      ingredients: safeDrinks(ingRes).map((d) => mapOptionDto(d, 'strIngredient1')),
+      ingredients: safeDrinks(ingRes).map((d) =>
+        mapOptionDto(d, 'strIngredient1')
+      ),
     };
   },
 

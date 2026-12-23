@@ -15,7 +15,8 @@ const Card = ({ item, type, onClick }) => {
   const favorited = type === 'drink' && isFavorite(item.id);
 
   const shortInstructions = item.instructions
-    ? item.instructions.slice(0, 60) + (item.instructions.length > 60 ? '...' : '')
+    ? item.instructions.slice(0, 60) +
+      (item.instructions.length > 60 ? '...' : '')
     : '';
 
   const badgeText = item.alcoholic || item.category || '';
@@ -59,7 +60,11 @@ const Card = ({ item, type, onClick }) => {
       {!imageLoaded && <div className="card__shimmer" aria-hidden="true" />}
 
       <div className="card__top-bar">
-        {badgeText ? <span className="card__badge">{badgeText}</span> : <span />}
+        {badgeText ? (
+          <span className="card__badge">{badgeText}</span>
+        ) : (
+          <span />
+        )}
         {type === 'drink' && (
           <button
             type="button"
@@ -72,7 +77,11 @@ const Card = ({ item, type, onClick }) => {
             }
             aria-pressed={favorited}
           >
-            {favorited ? <FaHeart aria-hidden="true" /> : <FaRegHeart aria-hidden="true" />}
+            {favorited ? (
+              <FaHeart aria-hidden="true" />
+            ) : (
+              <FaRegHeart aria-hidden="true" />
+            )}
           </button>
         )}
       </div>
@@ -94,7 +103,9 @@ const Card = ({ item, type, onClick }) => {
             {t('Glass')}: {item.glass}
           </div>
         )}
-        {shortInstructions && <div className="card__desc">{shortInstructions}</div>}
+        {shortInstructions && (
+          <div className="card__desc">{shortInstructions}</div>
+        )}
       </div>
     </div>
   );

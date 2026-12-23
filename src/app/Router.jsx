@@ -8,8 +8,12 @@ const AboutPage = lazy(() => import('../presentation/pages/AboutPage'));
 const RecipesPage = lazy(() => import('../presentation/pages/RecipesPage'));
 const FavoritesPage = lazy(() => import('../presentation/pages/FavoritesPage'));
 const ContactPage = lazy(() => import('../presentation/pages/ContactPage'));
-const ApplicationPage = lazy(() => import('../presentation/pages/ApplicationPage'));
-const DrinkDetailsPage = lazy(() => import('../presentation/pages/DrinkDetailsPage'));
+const ApplicationPage = lazy(
+  () => import('../presentation/pages/ApplicationPage')
+);
+const DrinkDetailsPage = lazy(
+  () => import('../presentation/pages/DrinkDetailsPage')
+);
 const CategoryPage = lazy(() => import('../presentation/pages/CategoryPage'));
 const LoginPage = lazy(() => import('../presentation/pages/LoginPage'));
 const RegisterPage = lazy(() => import('../presentation/pages/RegisterPage'));

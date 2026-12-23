@@ -49,12 +49,48 @@
   animation: twinkle 4s infinite;
 }
 
-.star-1 { width: 4px; height: 4px; top: 20%; left: 10%; animation-delay: 0.5s; }
-.star-2 { width: 3px; height: 3px; top: 40%; left: 90%; animation-delay: 1s; }
-.star-3 { width: 5px; height: 5px; top: 70%; left: 20%; animation-delay: 1.5s; }
-.star-4 { width: 2px; height: 2px; top: 30%; left: 80%; animation-delay: 2s; }
-.star-5 { width: 4px; height: 4px; top: 80%; left: 60%; animation-delay: 2.5s; }
-.star-6 { width: 3px; height: 3px; top: 10%; left: 40%; animation-delay: 3s; }
+.star-1 {
+  width: 4px;
+  height: 4px;
+  top: 20%;
+  left: 10%;
+  animation-delay: 0.5s;
+}
+.star-2 {
+  width: 3px;
+  height: 3px;
+  top: 40%;
+  left: 90%;
+  animation-delay: 1s;
+}
+.star-3 {
+  width: 5px;
+  height: 5px;
+  top: 70%;
+  left: 20%;
+  animation-delay: 1.5s;
+}
+.star-4 {
+  width: 2px;
+  height: 2px;
+  top: 30%;
+  left: 80%;
+  animation-delay: 2s;
+}
+.star-5 {
+  width: 4px;
+  height: 4px;
+  top: 80%;
+  left: 60%;
+  animation-delay: 2.5s;
+}
+.star-6 {
+  width: 3px;
+  height: 3px;
+  top: 10%;
+  left: 40%;
+  animation-delay: 3s;
+}
 
 .errorpage-text {
   max-width: 480px;

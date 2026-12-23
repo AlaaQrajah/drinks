@@ -1,5 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { FaInfoCircle, FaCocktail, FaGlobeAmericas, FaShieldAlt } from 'react-icons/fa';
+import {
+  FaInfoCircle,
+  FaCocktail,
+  FaGlobeAmericas,
+  FaShieldAlt,
+} from 'react-icons/fa';
 import '../../styles/AboutPage.css';
 
 const AboutPage = () => {
@@ -23,7 +28,10 @@ const AboutPage = () => {
         </article>
 
         <article className="about-page__card">
-          <FaGlobeAmericas className="about-page__card-icon" aria-hidden="true" />
+          <FaGlobeAmericas
+            className="about-page__card-icon"
+            aria-hidden="true"
+          />
           <h2>{t('home.features.explore.title')}</h2>
           <p>{t('home.features.explore.description')}</p>
         </article>

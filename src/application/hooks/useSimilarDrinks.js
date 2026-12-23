@@ -4,7 +4,8 @@ import { cocktailDbRepository } from '../../infrastructure/repositories/cocktail
 const useSimilarDrinks = (category, excludeId) =>
   useQuery({
     queryKey: ['similarDrinks', category, excludeId],
-    queryFn: () => cocktailDbRepository.getSimilarDrinks(category, excludeId, 6),
+    queryFn: () =>
+      cocktailDbRepository.getSimilarDrinks(category, excludeId, 6),
     enabled: Boolean(category && excludeId),
     staleTime: 1000 * 60 * 10,
   });

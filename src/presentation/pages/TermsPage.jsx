@@ -21,7 +21,9 @@ const TermsPage = () => {
               <FaInfoCircle className="terms-page__icon" aria-hidden="true" />
               <span>{t('termsPage.introduction.title')}</span>
             </h2>
-            <p className="terms-page__text">{t('termsPage.introduction.content')}</p>
+            <p className="terms-page__text">
+              {t('termsPage.introduction.content')}
+            </p>
           </section>
 
           <section className="terms-page__section">

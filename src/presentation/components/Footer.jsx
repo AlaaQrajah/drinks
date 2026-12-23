@@ -34,19 +34,31 @@ const Footer = () => {
             <h4 className="footer__subtitle">{t('footer.links.title')}</h4>
             <ul className="footer__links">
               <li>
-                <BiSolidRightArrow className="footer__arrow-icon" aria-hidden="true" />
+                <BiSolidRightArrow
+                  className="footer__arrow-icon"
+                  aria-hidden="true"
+                />
                 <Link to="/">{t('footer.links.home')}</Link>
               </li>
               <li>
-                <BiSolidRightArrow className="footer__arrow-icon" aria-hidden="true" />
+                <BiSolidRightArrow
+                  className="footer__arrow-icon"
+                  aria-hidden="true"
+                />
                 <Link to="/about">{t('footer.links.about')}</Link>
               </li>
               <li>
-                <BiSolidRightArrow className="footer__arrow-icon" aria-hidden="true" />
+                <BiSolidRightArrow
+                  className="footer__arrow-icon"
+                  aria-hidden="true"
+                />
                 <Link to="/recipes">{t('footer.links.recipes')}</Link>
               </li>
               <li>
-                <BiSolidRightArrow className="footer__arrow-icon" aria-hidden="true" />
+                <BiSolidRightArrow
+                  className="footer__arrow-icon"
+                  aria-hidden="true"
+                />
                 <Link to="/contact">{t('footer.links.contact')}</Link>
               </li>
             </ul>
@@ -56,22 +68,40 @@ const Footer = () => {
             <h4 className="footer__subtitle">{t('footer.categories.title')}</h4>
             <ul className="footer__links">
               <li>
-                <BiSolidRightArrow className="footer__arrow-icon" aria-hidden="true" />
-                <Link to="/category/popular">{t('footer.categories.popular')}</Link>
+                <BiSolidRightArrow
+                  className="footer__arrow-icon"
+                  aria-hidden="true"
+                />
+                <Link to="/category/popular">
+                  {t('footer.categories.popular')}
+                </Link>
               </li>
               <li>
-                <BiSolidRightArrow className="footer__arrow-icon" aria-hidden="true" />
-                <Link to="/category/latest">{t('footer.categories.latest')}</Link>
+                <BiSolidRightArrow
+                  className="footer__arrow-icon"
+                  aria-hidden="true"
+                />
+                <Link to="/category/latest">
+                  {t('footer.categories.latest')}
+                </Link>
               </li>
               <li>
-                <BiSolidRightArrow className="footer__arrow-icon" aria-hidden="true" />
+                <BiSolidRightArrow
+                  className="footer__arrow-icon"
+                  aria-hidden="true"
+                />
                 <Link to="/category/non-alcoholic">
                   {t('footer.categories.non-alcoholic')}
                 </Link>
               </li>
               <li>
-                <BiSolidRightArrow className="footer__arrow-icon" aria-hidden="true" />
-                <Link to="/category/random">{t('footer.categories.random')}</Link>
+                <BiSolidRightArrow
+                  className="footer__arrow-icon"
+                  aria-hidden="true"
+                />
+                <Link to="/category/random">
+                  {t('footer.categories.random')}
+                </Link>
               </li>
             </ul>
           </div>
@@ -85,7 +115,10 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 aria-label={t('footer.social.facebook')}
               >
-                <FaFacebookF className="footer__social-icon" aria-hidden="true" />
+                <FaFacebookF
+                  className="footer__social-icon"
+                  aria-hidden="true"
+                />
               </a>
               <a
                 href="https://twitter.com"
@@ -101,7 +134,10 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 aria-label={t('footer.social.instagram')}
               >
-                <FaInstagram className="footer__social-icon" aria-hidden="true" />
+                <FaInstagram
+                  className="footer__social-icon"
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </div>

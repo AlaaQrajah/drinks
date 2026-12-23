@@ -26,7 +26,11 @@
 }
 
 .shape:first-child {
-  background: linear-gradient(135deg, var(--color-gradient-start), var(--color-amber));
+  background: linear-gradient(
+    135deg,
+    var(--color-gradient-start),
+    var(--color-amber)
+  );
   inset-inline-start: -70px;
   top: -40px;
   animation: floatLogin 6s ease-in-out infinite;
@@ -97,7 +101,9 @@
   color: #ffffff;
   font-weight: var(--font-semibold);
   font-size: var(--text-sm);
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .socialBtn:hover {

@@ -42,7 +42,9 @@
   border-radius: var(--radius-lg);
   padding: var(--spacing-xl);
   text-align: start;
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .about-page__card:hover {

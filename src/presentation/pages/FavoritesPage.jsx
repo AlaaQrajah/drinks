@@ -20,7 +20,10 @@ const FavoritesPage = () => {
             <span>{t('favorites.title', 'Favorites')}</span>
           </h1>
           <p className="favorites-page__subtitle">
-            {t('favorites.subtitle', 'Your saved cocktail recipes in one place.')}
+            {t(
+              'favorites.subtitle',
+              'Your saved cocktail recipes in one place.'
+            )}
           </p>
         </div>
 

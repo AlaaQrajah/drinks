@@ -62,7 +62,9 @@ const DrinkDetailsPage = () => {
           {drink.instructions && (
             <>
               <h2 className="drink-details__subtitle">{t('Instructions')}</h2>
-              <p className="drink-details__instructions">{drink.instructions}</p>
+              <p className="drink-details__instructions">
+                {drink.instructions}
+              </p>
             </>
           )}
         </div>

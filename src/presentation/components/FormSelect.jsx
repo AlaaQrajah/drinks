@@ -28,7 +28,9 @@ const FormSelect = ({
         </label>
       )}
 
-      <div className={`select-container ${multiple ? 'is-multiple' : ''}`.trim()}>
+      <div
+        className={`select-container ${multiple ? 'is-multiple' : ''}`.trim()}
+      >
         {Icon && (
           <span className="select-icon-slot" aria-hidden="true">
             <Icon className="select-icon" />

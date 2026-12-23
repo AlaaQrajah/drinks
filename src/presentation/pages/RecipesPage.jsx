@@ -52,7 +52,9 @@ const RecipesPage = () => {
   return (
     <div className="recipes-page">
       <h1 className="recipes-page__title">{t('footer.links.recipes')}</h1>
-      <p className="recipes-page__description">{t('recipesPage.description')}</p>
+      <p className="recipes-page__description">
+        {t('recipesPage.description')}
+      </p>
 
       <FilterBar
         filterType={filterType}

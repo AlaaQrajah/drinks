@@ -80,7 +80,11 @@ const ApplicationPage = () => {
       </ol>
 
       {step === 1 && (
-        <form className="form-card application-form-card" onSubmit={handleNext} noValidate>
+        <form
+          className="form-card application-form-card"
+          onSubmit={handleNext}
+          noValidate
+        >
           <Background background="background1" shape="shape1" />
           <h1 className="form-title">{t('form.personalInfo')}</h1>
 
@@ -149,7 +153,11 @@ const ApplicationPage = () => {
       )}
 
       {step === 2 && (
-        <form className="form-card application-form-card" onSubmit={handleNext} noValidate>
+        <form
+          className="form-card application-form-card"
+          onSubmit={handleNext}
+          noValidate
+        >
           <Background background="background2" shape="shape2" />
           <h1 className="form-title">{t('form.drinkPreferences')}</h1>
 

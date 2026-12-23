@@ -27,10 +27,26 @@ import { getRandomItems } from '../../domain/utils/array';
 import '../../styles/HomePage.css';
 
 const QUICK_CATEGORIES = [
-  { key: 'popular', path: '/category/popular', icon: <FaFire aria-hidden="true" /> },
-  { key: 'latest', path: '/category/latest', icon: <FaClock aria-hidden="true" /> },
-  { key: 'non-alcoholic', path: '/category/non-alcoholic', icon: <FaLeaf aria-hidden="true" /> },
-  { key: 'random', path: '/category/random', icon: <FaRandom aria-hidden="true" /> },
+  {
+    key: 'popular',
+    path: '/category/popular',
+    icon: <FaFire aria-hidden="true" />,
+  },
+  {
+    key: 'latest',
+    path: '/category/latest',
+    icon: <FaClock aria-hidden="true" />,
+  },
+  {
+    key: 'non-alcoholic',
+    path: '/category/non-alcoholic',
+    icon: <FaLeaf aria-hidden="true" />,
+  },
+  {
+    key: 'random',
+    path: '/category/random',
+    icon: <FaRandom aria-hidden="true" />,
+  },
 ];
 
 const HomePage = () => {
@@ -67,7 +83,9 @@ const HomePage = () => {
   );
 
   const spotlightDrink = popularDrinks[0] || null;
-  const isRtl = (i18n.resolvedLanguage || i18n.language || 'en').startsWith('ar');
+  const isRtl = (i18n.resolvedLanguage || i18n.language || 'en').startsWith(
+    'ar'
+  );
 
   if (errorPopular) return <ErrorPage />;
 
@@ -130,7 +148,10 @@ const HomePage = () => {
         </div>
       </section>
 
-      <nav className="home__categories-bar" aria-label={t('footer.categories.title')}>
+      <nav
+        className="home__categories-bar"
+        aria-label={t('footer.categories.title')}
+      >
         {QUICK_CATEGORIES.map(({ key, path, icon }) => (
           <Link key={key} to={path} className="home__category-pill">
             {icon}
@@ -182,7 +203,9 @@ const HomePage = () => {
       {user && (
         <>
           <section className="home__section">
-            <h2 className="home__section-title">{t('home.popularIngredients')}</h2>
+            <h2 className="home__section-title">
+              {t('home.popularIngredients')}
+            </h2>
             {loadingIngredients ? (
               <SkeletonCard count={4} />
             ) : errorIngredients ? (
@@ -204,7 +227,9 @@ const HomePage = () => {
           </section>
 
           <section className="home__section">
-            <h2 className="home__section-title">{t('home.randomIngredients')}</h2>
+            <h2 className="home__section-title">
+              {t('home.randomIngredients')}
+            </h2>
             {loadingIngredients ? (
               <SkeletonCard count={4} />
             ) : errorIngredients ? (

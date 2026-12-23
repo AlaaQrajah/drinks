@@ -27,7 +27,8 @@ const Navbar = () => {
   const { favorites } = useFavorites();
   const searchRef = useRef(null);
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [menuOpenPath, setMenuOpenPath] = useState(null);
+  const isMenuOpen = menuOpenPath === location.pathname;
   const [searchQuery, setSearchQuery] = useState('');
   const [showResults, setShowResults] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -51,7 +52,7 @@ const Navbar = () => {
     setSearchQuery('');
     setShowResults(false);
     setActiveIndex(-1);
-    setIsMenuOpen(false);
+    setMenuOpenPath(null);
     navigate(`/drink/${drink.id}`);
   };
 
@@ -91,10 +92,6 @@ const Navbar = () => {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
-  useEffect(() => {
-    setIsMenuOpen(false);
-  }, [location.pathname]);
-
   const handleAuthClick = () => {
     if (user) {
       logout();
@@ -124,7 +121,11 @@ const Navbar = () => {
         <button
           type="button"
           className="navbar__hamburger"
-          onClick={() => setIsMenuOpen((prev) => !prev)}
+          onClick={() =>
+            setMenuOpenPath((prev) =>
+              prev === location.pathname ? null : location.pathname
+            )
+          }
           aria-expanded={isMenuOpen}
           aria-label={t('navbar.toggleMenu', 'Toggle navigation menu')}
         >
@@ -215,40 +216,40 @@ const Navbar = () => {
             )}
             {showResults && searchQuery.trim() && (
               <div className="search-results" role="listbox">
-                {searchResults.length > 0 ? (
-                  searchResults.map((drink, idx) => (
-                    <button
-                      type="button"
-                      key={drink.id}
-                      className={`search-result-item ${
-                        idx === activeIndex ? 'is-active' : ''
-                      }`.trim()}
-                      onClick={() => handleDrinkClick(drink)}
-                      role="option"
-                      aria-selected={idx === activeIndex}
-                    >
-                      <img
-                        src={drink.thumbnail}
-                        alt={drink.name}
-                        className="search-result-image"
-                      />
-                      <div className="search-result-meta">
-                        <span className="search-result-name">{drink.name}</span>
-                        {(drink.category || drink.alcoholic) && (
-                          <span className="search-result-sub">
-                            {[drink.category, drink.alcoholic]
-                              .filter(Boolean)
-                              .join(' • ')}
+                {searchResults.length > 0
+                  ? searchResults.map((drink, idx) => (
+                      <button
+                        type="button"
+                        key={drink.id}
+                        className={`search-result-item ${
+                          idx === activeIndex ? 'is-active' : ''
+                        }`.trim()}
+                        onClick={() => handleDrinkClick(drink)}
+                        role="option"
+                        aria-selected={idx === activeIndex}
+                      >
+                        <img
+                          src={drink.thumbnail}
+                          alt={drink.name}
+                          className="search-result-image"
+                        />
+                        <div className="search-result-meta">
+                          <span className="search-result-name">
+                            {drink.name}
                           </span>
-                        )}
-                      </div>
-                    </button>
-                  ))
-                ) : (
-                  !isSearching && (
-                    <div className="search-empty">{t('cardlist.empty')}</div>
-                  )
-                )}
+                          {(drink.category || drink.alcoholic) && (
+                            <span className="search-result-sub">
+                              {[drink.category, drink.alcoholic]
+                                .filter(Boolean)
+                                .join(' • ')}
+                            </span>
+                          )}
+                        </div>
+                      </button>
+                    ))
+                  : !isSearching && (
+                      <div className="search-empty">{t('cardlist.empty')}</div>
+                    )}
               </div>
             )}
           </div>
